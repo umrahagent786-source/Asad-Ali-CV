@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asad Ali - Quality Assurance Manager | Interactive CV</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d3748;
+            --accent: #3182ce;
+            --light: #f7fafc;
+            --dark: #2d3748;
+            --text: #4a5568;
+            --text-light: #f7fafc;
+            --success: #38a169;
+            --purple: #805ad5;
+            --orange: #dd6b20;
+            --teal: #319795;
+            --yellow: #d69e2e;
+            --gradient-primary: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+            --gradient-secondary: linear-gradient(135deg, #3182ce 0%, #63b3ed 100%);
+            --gradient-accent: linear-gradient(135deg, #dd6b20 0%, #ed8936 100%);
+            --gradient-success: linear-gradient(135deg, #38a169 0%, #68d391 100%);
+            --gradient-warning: linear-gradient(135deg, #d69e2e 0%, #ed8936 100%);
+            --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 20px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            background: var(--gradient-primary);
+            color: var(--text-light);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-heavy);
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+            transition: all 0.3s ease;
+        }
+        
+        .profile {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .profile-img-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow-medium);
+            background: white;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        
+        .profile-img-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.08);
+        }
+        
+        .profile h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+        
+        .profile p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .profile p:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .contact-info {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 50px;
+            height: 2px;
+            background: var(--gradient-warning);
+            transition: width 0.3s ease;
+        }
+        
+        .section-title:hover::after {
+            width: 80px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+            transition: transform 0.3s;
+            color: var(--text-light);
+            padding: 8px 0;
+            border-radius: 5px;
+        }
+        
+        .contact-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.1);
+            padding-left: 10px;
+        }
+        
+        .contact-item i {
+            margin-right: 10px;
+            color: var(--yellow);
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .skills {
+            margin-bottom: 30px;
+        }
+        
+        .skill-item {
+            margin-bottom: 15px;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s ease;
+            box-shadow: var(--shadow-light);
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            background-color: var(--light);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-medium);
+            transition: all 0.3s ease;
+        }
+        
+        .main-section {
+            margin-bottom: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+        
+        .main-section:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .main-title {
+            font-size: 22px;
+            margin: 0;
+            padding: 20px 25px;
+            color: white;
+            background: var(--gradient-secondary);
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .main-title:hover {
+            background: var(--gradient-accent);
+        }
+        
+        .main-title::after {
+            content: '+';
+            font-size: 24px;
+            color: white;
+            transition: transform 0.3s;
+        }
+        
+        .main-title.active::after {
+            content: '-';
+            transform: rotate(0deg);
+        }
+        
+        .section-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            padding: 25px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-content.active {
+            display: block;
+        }
+        
+        /* Tabs Styles */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 5px;
+        }
+        
+        .tab-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+            position: relative;
+            transition: all 0.3s;
+            border-radius: 6px;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .tab-btn.active {
+            color: white;
+            background: var(--gradient-primary);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .tab-btn:hover:not(.active) {
+            background: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Accordion Styles */
+        .accordion {
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+        
+        .accordion:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .accordion-header {
+            padding: 15px 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .accordion-header:hover {
+            background: linear-gradient(to right, #e9ecef, #dee2e6);
+        }
+        
+        .accordion-header::after {
+            content: '+';
+            font-size: 18px;
+            color: var(--secondary);
+        }
+        
+        .accordion-header.active::after {
+            content: '-';
+        }
+        
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .accordion-content.active {
+            padding: 20px;
+            max-height: 1000px;
+        }
+        
+        /* Experience Styles */
+        .experience-item {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .experience-title {
+            font-size: 20px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .experience-company {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .experience-date {
+            font-size: 14px;
+            color: white;
+            background: var(--gradient-accent);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+        
+        .experience-date:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .experience-description {
+            margin-bottom: 15px;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        .responsibilities {
+            list-style-type: none;
+        }
+        
+        .responsibilities li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        .responsibilities li:hover {
+            transform: translateX(5px);
+        }
+        
+        .responsibilities li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+                margin-bottom: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+            }
+            
+            .experience-header {
+                flex-direction: column;
+            }
+            
+            .experience-date {
+                margin-top: 10px;
+                align-self: flex-start;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 25px;
+            background: var(--gradient-warning);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+            box-shadow: var(--shadow-medium);
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background: white;
+            border-left: 4px solid;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s;
+        }
+        
+        .highlight-box:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .highlight-box h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-box {
+            background: var(--gradient-primary);
+            color: var(--text-light);
+            padding: 20px 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background: var(--gradient-success);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 5px 5px 5px 0;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .tag:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .color-1 { border-left-color: var(--secondary); }
+        .color-2 { border-left-color: var(--accent); }
+        .color-3 { border-left-color: var(--secondary); }
+        .color-4 { border-left-color: var(--accent); }
+        
+        .skill-1 .skill-progress { background: var(--gradient-secondary); }
+        .skill-2 .skill-progress { background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%); }
+        .skill-3 .skill-progress { background: var(--gradient-accent); }
+        .skill-4 .skill-progress { background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%); }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: none;
+            width: 90%;
+            max-width: 900px;
+            height: 80%;
+            position: relative;
+            border-radius: 15px;
+            box-shadow: var(--shadow-heavy);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+            transform: scale(1.1);
+        }
+
+        #project-iframe {
+            width: 100%;
+            height: 95%;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .project-link {
+            cursor: pointer;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .project-link:hover {
+            text-decoration: none;
+            background: var(--gradient-secondary);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .project-link i {
+            margin-right: 10px;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-medium);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        /* Dark Theme */
+        body.dark-theme {
+            --light: #1a202c;
+            --text: #e2e8f0;
+            --dark: #f7fafc;
+            background: #1a202c;
+        }
+
+        body.dark-theme .main-content {
+            background: #2d3748;
+            color: #e2e8f0;
+        }
+
+        body.dark-theme .main-section {
+            background: #2d3748;
+        }
+
+        body.dark-theme .highlight-box {
+            background: #2d3748;
+        }
+
+        body.dark-theme .accordion-header {
+            background: linear-gradient(to right, #4a5568, #2d3748);
+            color: #e2e8f0;
+        }
+
+        body.dark-theme .tabs {
+            background: #4a5568;
+        }
+
+        body.dark-theme .tab-btn {
+            color: #e2e8f0;
+        }
+
+        body.dark-theme .tab-btn.active {
+            background: var(--gradient-primary);
+        }
+
+        body.dark-theme .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-theme .experience-title {
+            color: #f7fafc;
+        }
+
+        body.dark-theme input, 
+        body.dark-theme textarea, 
+        body.dark-theme select {
+            background: #4a5568;
+            color: #e2e8f0;
+            border-color: #718096;
+        }
+
+        body.dark-theme .modal-content {
+            background: #2d3748;
+            color: #e2e8f0;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="profile">
+                <div class="profile-img-container">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCAyMXYtMmE0IDQgMCAwIDAtNC00SDhhNCA0IDAgMCAwLTQgNHYyIj48L3BhdGg+PGNpcmNsZSBjeD0iMTIiIGN5PSI3IiByPSI0Ij48L2NpcmNsZT48L3N2Zz4=\" alt="Profile Image" class="profile-img" id="profileImg">
+                </div>
+                <input type="file" id="profileImageUpload" accept="image/*" style="display: none;">
+                <button class="btn" id="uploadImageBtn" style="margin-top: 10px; width: auto; padding: 8px 15px; font-size: 14px;">Upload Image</button>
+                <button class="btn" id="deleteImageBtn" style="margin-top: 5px; background: var(--gradient-accent); width: auto; padding: 8px 15px; font-size: 14px;">Delete Image</button>
+                <h1>Asad Ali</h1>
+                <p>Quality Assuarance Manager<br>Travel & Tours Industry<br>UK. Hajj & Umrah Desk.</p>
+            </div>
+            
+            <div class="contact-info">
+                <h2 class="section-title">Contact</h2>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+447399698278</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>+923142841011</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>ublbankers@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Lahore, PK</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin-in"></i>
+                    <span>linkedin.com/in/yourprofile</span>
+                </div>
+            </div>
+            
+            <div class="skills">
+                <h2 class="section-title">Skills</h2>
+                <div class="skill-item skill-1">
+                    <div class="skill-name">
+                        <span>Quality Assurance</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-2">
+                    <div class="skill-name">
+                        <span>Customer Service</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-3">
+                    <div class="skill-name">
+                        <span>CRM Management</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="skill-item skill-4">
+                    <div class="skill-name">
+                        <span>Compliance</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 88%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Years in QA</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Years in Banking</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">35%</div>
+                    <div class="stat-label">Satisfaction Increase</div>
+                </div>
+            </div>
+            
+            <a href="#" class="btn" id="downloadBtn">
+                <i class="fas fa-download"></i> Download CV
+            </a>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Professional Summary -->
+            <section class="main-section">
+                <h2 class="main-title">Professional Summary</h2>
+                <div class="section-content">
+                    <p>Results-driven Quality Assurance & Compliance Manager with 5+ years of experience in the Hajj & Umrah travel industry and 12 years in banking operations. Proven track record in implementing quality assurance frameworks that enhance customer satisfaction by 35% and improve operational efficiency.</p>
+                    
+                    <div class="highlight-box color-1">
+                        <h3>Core Competencies</h3>
+                        <div>
+                            <span class="tag">Quality Assurance</span>
+                            <span class="tag">Compliance Management</span>
+                            <span class="tag">Customer Experience</span>
+                            <span class="tag">CRM Optimization</span>
+                            <span class="tag">Digital Marketing</span>
+                            <span class="tag">Process Improvement</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Current Job with Dropdowns -->
+            <section class="main-section">
+                <h2 class="main-title">Current Role: Quality Assurance Manager</h2>
+                <div class="section-content">
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div>
+                                <h3 class="experience-title">Quality Assurance & Compliance Manager</h3>
+                                <div class="experience-company">Adroit Solutions | Hajj & Umrah Travel Agency</div>
+                            </div>
+                            <div class="experience-date">2019 - Present</div>
+                        </div>
+                        
+                        <p class="experience-description">Leading quality assurance initiatives for UK-based Hajj & Umrah travel services, ensuring exceptional pilgrimage experiences while maintaining strict compliance with UK and Saudi regulations.</p>
+                        
+                        <!-- Responsibilities Accordion -->
+                        <div class="accordion">
+                            <div class="accordion-header">
+                                <span>Key Responsibilities</span>
+                            </div>
+                            <div class="accordion-content">
+                                <ul class="responsibilities">
+                                    <li>Develop and implement comprehensive quality assurance framework covering all customer touchpoints</li>
+                                    <li>Conduct pre-travel quality assurance calls to 100% of customers 10 days before departure</li>
+                                    <li>Manage company WhatsApp groups for Umrah travelers with daily engagement</li>
+                                    <li>Design and send relationship-building emails using custom templates</li>
+                                    <li>Resolve customer complaints with average resolution time under 12 hours</li>
+                                    <li>Produce educational materials covering Hajj & Umrah rituals</li>
+                                    <li>Monitor and report on 15+ quality KPIs across customer journey</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- WhatsApp Management Tab -->
+                        <div class="tabs" style="margin-top: 20px;">
+                            <button class="tab-btn active" data-tab="whatsapp">WhatsApp Management</button>
+                            <button class="tab-btn" data-tab="emails">Email Strategy</button>
+                            <button class="tab-btn" data-tab="cross-sale">Cross-Sale Strategies</button>
+                        </div>
+                        
+                        <div class="tab-content active" id="whatsapp-tab">
+                            <h4 style="margin: 15px 0 10px; color: var(--primary);">WhatsApp Engagement Strategy</h4>
+                            <p>Developed and managed WhatsApp communication system serving 500+ annual pilgrims with:</p>
+                            <ul class="responsibilities">
+                                <li><strong>Daily Religious Content:</strong> Curated and shared Islamic reminders, duaas, and preparation guides</li>
+                                <li><strong>Travel Updates:</strong> Real-time notifications about flight, visa, and accommodation changes</li>
+                                <li><strong>24/7 Support:</strong> Dedicated channel for urgent inquiries with average response time under 30 minutes</li>
+                                <li><strong>Community Building:</strong> Facilitated peer-to-peer support among travelers</li>
+                                <li><strong>Marketing Integration:</strong> Seamless promotion of additional services to engaged audience</li>
+                            </ul>
+                            
+                            <div class="highlight-box color-2">
+                                <h3>Results Achieved</h3>
+                                <ul class="responsibilities">
+                                    <li>98% customer satisfaction with communication channels</li>
+                                    <li>40% increase in positive reviews attributed to WhatsApp engagement</li>
+                                    <li>25% of repeat bookings initiated through WhatsApp conversations</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="emails-tab">
+                            <h4 style="margin: 15px 0 10px; color: var(--primary);">Email Relationship Strategy</h4>
+                            <p>Designed and implemented email communication framework that nurtures customer relationships:</p>
+                            <ul class="responsibilities">
+                                <li><strong>Pre-Travel Series:</strong> 5-email sequence covering preparation, expectations, and FAQs</li>
+                                <li><strong>Post-Travel Follow-up:</strong> Thank you emails with photo requests and review invitations</li>
+                                <li><strong>Seasonal Engagement:</strong> Ramadan and Hajj season newsletters with special offers</li>
+                                <li><strong>Beautiful Templates:</strong> Professionally designed responsive email templates</li>
+                                <li><strong>Personalization:</strong> Dynamic content based on traveler type and preferences</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="cross-sale-tab">
+                            <h4 style="margin: 15px 0 10px; color: var(--primary);">Cross-Sale Conversion Strategy</h4>
+                            <p>Implemented multi-channel approach to convert existing customers:</p>
+                            <ul class="responsibilities">
+                                <li><strong>Email Campaigns:</strong> Targeted offers for family packages and premium services</li>
+                                <li><strong>WhatsApp Promotions:</strong> Exclusive deals for group members</li>
+                                <li><strong>Personalized Recommendations:</strong> Based on previous travel experience</li>
+                                <li><strong>Loyalty Program:</strong> Incentives for repeat bookings and referrals</li>
+                            </ul>
+                            
+                            <div class="highlight-box color-3">
+                                <h3>Conversion Results</h3>
+                                <ul class="responsibilities">
+                                    <li>20% increase in repeat business within first year</li>
+                                    <li>15% of email recipients booking additional services</li>
+                                    <li>30% higher conversion rate from WhatsApp vs. traditional channels</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Challenges Accordion -->
+                        <div class="accordion" style="margin-top: 20px;">
+                            <div class="accordion-header">
+                                <span>Challenges in UK Hajj & Umrah Market</span>
+                            </div>
+                            <div class="accordion-content">
+                                <ul class="responsibilities">
+                                    <li><strong>Service-Conscious Customers:</strong> Implemented 24/7 support and transparent communication</li>
+                                    <li><strong>High Expectations:</strong> Developed comprehensive pre-travel orientation materials</li>
+                                    <li><strong>TAT Management:</strong> Established SLAs for all customer interactions</li>
+                                    <li><strong>Cultural Sensitivity:</strong> Trained staff on religious and cultural nuances</li>
+                                    <li><strong>Regulatory Compliance:</strong> Maintained 100% adherence to UK and Saudi regulations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Banking Experience Tab -->
+            <section class="main-section">
+                <h2 class="main-title">Banking Experience (12 Years)</h2>
+                <div class="section-content">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="customer-service">Customer Service</button>
+                        <button class="tab-btn" data-tab="operations">Banking Operations</button>
+                        <button class="tab-btn" data-tab="achievements">Key Achievements</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="customer-service-tab">
+                        <div class="experience-item">
+                            <h3 class="experience-title">Customer Service Specialist</h3>
+                            <div class="experience-company">United Bank Limited (UBL)</div>
+                            <div class="experience-date">2007 - 2019</div>
+                            
+                            <ul class="responsibilities">
+                                <li>Managed portfolio of 500+ high-value clients with 98% satisfaction rate</li>
+                                <li>Ranked in top 5% of branch network for cross-selling performance</li>
+                                <li>Developed customer service training program improving new hire performance by 35%</li>
+                                <li>Implemented complaint resolution system reducing resolution time by 40%</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="operations-tab">
+                        <div class="experience-item">
+                            <h3 class="experience-title">Banking Operations Expert</h3>
+                            <div class="experience-company">United Bank Limited (UBL)</div>
+                            <div class="experience-date">2007 - 2019</div>
+                            
+                            <ul class="responsibilities">
+                                <li>Processed 100+ daily transactions with 100% accuracy</li>
+                                <li>Reduced account opening time from 45 to 20 minutes</li>
+                                <li>Maintained 100% compliance with State Bank of Pakistan regulations</li>
+                                <li>Identified and prevented fraudulent transactions totaling PKR 12 million</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="achievements-tab">
+                        <div class="experience-item">
+                            <h3 class="experience-title">Banking Career Achievements</h3>
+                            <div class="experience-company">United Bank Limited (UBL)</div>
+                            <div class="experience-date">2007 - 2019</div>
+                            
+                            <div class="achievements-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;">
+                                <div class="highlight-box color-4">
+                                    <h3>Performance Awards</h3>
+                                    <p>Received 8 "Employee of the Month" awards and 3 annual performance bonuses</p>
+                                </div>
+                                <div class="highlight-box color-1">
+                                    <h3>Sales Excellence</h3>
+                                    <p>Consistently exceeded sales targets by 25-40% across all product categories</p>
+                                </div>
+                                <div class="highlight-box color-2">
+                                    <h3>Training Impact</h3>
+                                    <p>Mentored 15+ junior staff members, 3 of whom became branch managers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Project/Portfolio -->
+            <section class="main-section">
+                <h2 class="main-title">Project/Portfolio</h2>
+                <div class="section-content">
+                    <div class="accordion">
+                        <div class="accordion-header">
+                            <span>Haq PDF Portal</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>A tool to merge PDF and image files into a single PDF, with options to add a header and footer.</p>
+                            <a href="https://pdf-merge-tool-beta.vercel.app/" target="_blank" class="btn">View Project</a>
+                        </div>
+                    </div>
+                    <div class="accordion">
+                        <div class="accordion-header">
+                            <span>Package Calculator</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>An automatic Umrah package calculator that generates a PDF quote for clients.</p>
+                            <a href="https://umrah-package-calculator-tau.vercel.app/" target="_blank" class="btn">View Project</a>
+                        </div>
+                    </div>
+                    <div class="accordion">
+                        <div class="accordion-header">
+                            <span>WhatsApp Bulk Messenger</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>A tool to send bulk WhatsApp messages to a list of numbers, with message templates and tracking.</p>
+                            <a href="https://whatty-tool.vercel.app/" target="_blank" class="btn">View Project</a>
+                        </div>
+                    </div>
+                    <div class="accordion">
+                        <div class="accordion-header">
+                            <span>Email Template Design</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>A collection of email templates designed by me.</p>
+                            <a href="https://email-templete-three.vercel.app/" target="_blank" class="btn">View Project</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+
+
+    <script>
+        // Toggle sections
+        document.querySelectorAll('.main-title').forEach(title => {
+            title.addEventListener('click', () => {
+                const content = title.nextElementSibling;
+                title.classList.toggle('active');
+                content.classList.toggle('active');
+            });
+        });
+        
+        // Toggle accordions
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                header.classList.toggle('active');
+                const content = header.nextElementSibling;
+                content.classList.toggle('active');
+            });
+        });
+        
+        // Tab functionality
+        const tabContainers = document.querySelectorAll('.main-section');
+
+        tabContainers.forEach(container => {
+            const tabs = container.querySelector('.tabs');
+            if (tabs) {
+                const tabBtns = tabs.querySelectorAll('.tab-btn');
+                const tabContents = container.querySelectorAll('.tab-content');
+
+                tabBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const tabId = btn.getAttribute('data-tab');
+
+                        tabBtns.forEach(t => t.classList.remove('active'));
+                        btn.classList.add('active');
+
+                        tabContents.forEach(content => {
+                            if (content.id === `${tabId}-tab`) {
+                                content.classList.add('active');
+                            } else {
+                                content.classList.remove('active');
+                            }
+                        });
+                    });
+                });
+            }
+        });
+        
+
+        
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+        
+        // Download CV button
+        document.getElementById('downloadBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('CV download functionality would be implemented here. In a real implementation, this would trigger a PDF download.');
+        });
+        
+        // Animate skill bars on scroll
+        function animateSkills() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        }
+        
+        // Initialize animations when page loads
+        window.addEventListener('load', () => {
+            animateSkills();
+            
+            // Open first section by default
+            document.querySelector('.main-title').click();
+        });
+        // Profile Image Upload/Delete functionality
+        const profileImageUpload = document.getElementById('profileImageUpload');
+        const uploadImageBtn = document.getElementById('uploadImageBtn');
+        const deleteImageBtn = document.getElementById('deleteImageBtn');
+        const profileImg = document.getElementById('profileImg');
+        const defaultProfileSvg = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCAyMXYtMmE0IDQgMCAwIDAtNC00SDhhNCA0IDAgMCAwLTQgNHYyIj48L3BhdGg+PGNpcmNsZSBjeD0iMTIiIGN5PSI3IiByPSI0Ij48L2NpcmNsZT48L3N2Zz4=";
+
+        // Load image from localStorage on page load
+        const savedImage = localStorage.getItem('profileImage');
+        if (savedImage) {
+            profileImg.src = savedImage;
+        } else {
+            profileImg.src = defaultProfileSvg;
+        }
+
+        uploadImageBtn.addEventListener('click', () => {
+            profileImageUpload.click();
+        });
+
+        profileImageUpload.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    profileImg.src = e.target.result;
+                    localStorage.setItem('profileImage', e.target.result); // Save to localStorage
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        deleteImageBtn.addEventListener('click', () => {
+            profileImg.src = defaultProfileSvg;
+            localStorage.removeItem('profileImage'); // Remove from localStorage
+        });
+    </script>
+</body>
+</html>
